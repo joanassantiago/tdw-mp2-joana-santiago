@@ -1,5 +1,7 @@
 import { NavLink, Outlet } from "react-router";
 import styles from "./RootLayout.module.css";
+import { Suspense } from "react";
+import { Loading } from "../components/StatusMessage/StatusMessage";
 
 function navClass({ isActive }) {
   return isActive ? `${styles.link} ${styles.active}` : styles.link;
@@ -24,7 +26,9 @@ export default function RootLayout() {
       </header>
 
       <main className={styles.main}>
-        <Outlet />
+        <Suspense fallback={<Loading text="A carregar página…" />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <footer className={styles.footer}>

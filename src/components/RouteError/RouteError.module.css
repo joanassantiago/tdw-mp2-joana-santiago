@@ -1,0 +1,11 @@
+.box {
+  padding: 2rem;
+  border: 1px solid #f3c2c2;
+  border-radius: 8px;
+  background: #fff6f6;
+  text-align: center;
+}
+
+.message {
+  color: #b00020;
+}
