@@ -1,0 +1,107 @@
+const API_URL = "https://pt.wikipedia.org/w/api.php";
+const MAX_PLACES = 8;
+
+const TOURIST_WORDS = [
+  "igreja",
+  "catedral",
+  "sé de",
+  "basílica",
+  "capela",
+  "mosteiro",
+  "convento",
+  "templo",
+  "santuário",
+  "mesquita",
+  "sinagoga",
+  "castelo",
+  "palácio",
+  "fortaleza",
+  "forte",
+  "torre",
+  "muralha",
+  "arco",
+  "monumento",
+  "memorial",
+  "estátua",
+  "museu",
+  "galeria",
+  "teatro",
+  "ópera",
+  "biblioteca",
+  "praça",
+  "ponte",
+  "jardim",
+  "parque",
+  "miradouro",
+  "elevador",
+  "aquário",
+  "zoológico",
+  "mercado",
+  "ruínas",
+  "farol",
+];
+
+function isTouristPlace(page) {
+  const text = `${page.title} ${page.description ?? ""}`.toLowerCase();
+  return TOURIST_WORDS.some((word) => text.includes(word));
+}
+
+async function wikiFetch(params) {
+  const query = new URLSearchParams({
+    action: "query",
+    format: "json",
+    formatversion: "2",
+    origin: "*",
+    ...params,
+  });
+
+  const response = await fetch(`${API_URL}?${query}`);
+  if (!response.ok) {
+    throw new Error(`Erro ${response.status} ao contactar a Wikipédia`);
+  }
+
+  const json = await response.json();
+  if (json.error) {
+    throw new Error(`Wikipédia: ${json.error.info}`);
+  }
+  return json.query?.pages ?? [];
+}
+
+export async function fetchPlacesNear({ lat, lng }) {
+  const nearby = await wikiFetch({
+    generator: "geosearch",
+    ggscoord: `${lat}|${lng}`,
+    ggsradius: "10000",
+    ggslimit: "500",
+    prop: "description|langlinkscount",
+  });
+
+  const best = nearby
+    .filter(isTouristPlace)
+    .sort((a, b) => (b.langlinkscount ?? 0) - (a.langlinkscount ?? 0))
+    .slice(0, MAX_PLACES * 2);
+
+  if (best.length === 0) return [];
+
+  const withImages = await wikiFetch({
+    titles: best.map((p) => p.title).join("|"),
+    prop: "pageimages",
+    piprop: "thumbnail",
+    pithumbsize: "400",
+  });
+
+  const imageByTitle = Object.fromEntries(
+    withImages.map((p) => [p.title, p.thumbnail?.source]),
+  );
+
+  return best
+    .filter((p) => imageByTitle[p.title])
+    .slice(0, MAX_PLACES)
+    .map((p) => ({
+      id: p.pageid,
+      title: p.title,
+      description: p.description ?? "",
+      image: imageByTitle[p.title],
+      url: `https://pt.wikipedia.org/wiki/${encodeURIComponent(p.title)}`,
+    }));
+}

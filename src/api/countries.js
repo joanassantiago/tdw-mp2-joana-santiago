@@ -89,5 +89,6 @@ export async function fetchCountry(code) {
     languages: (raw.languages ?? []).map((l) => l.native_name ?? l.name),
     borders: raw.borders ?? [],
     timezones: raw.timezones ?? [],
+    capitalCoords: raw.capitals?.[0]?.coordinates ?? null,
   };
 }

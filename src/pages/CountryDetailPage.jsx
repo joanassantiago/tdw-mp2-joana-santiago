@@ -2,6 +2,8 @@ import { Link, useLocation, useParams } from "react-router";
 import { useCountry } from "../hooks/useCountry";
 import CountryFacts from "../components/CountryFacts/CountryFacts";
 import BorderCountries from "../components/BorderCountries/BorderCountries";
+import PlacesToVisit from "../components/PlacesToVisit/PlacesToVisit";
+
 import {
   Loading,
   ErrorMessage,
@@ -44,6 +46,15 @@ export default function CountryDetailPage() {
           </header>
 
           <CountryFacts country={country} />
+
+          {country.capitalCoords && (
+            <>
+              <h2 className={styles.subtitle}>
+                O que visitar perto da capital
+              </h2>
+              <PlacesToVisit coords={country.capitalCoords} />
+            </>
+          )}
 
           <h2 className={styles.subtitle}>Países vizinhos</h2>
           <BorderCountries codes={country.borders} />
