@@ -2,12 +2,15 @@ import { useSearchParams } from "react-router";
 import { useCountries } from "../hooks/useCountries";
 import CountryCard from "../components/CountryCard/CountryCard";
 import CountryFilters from "../components/CountryFilters/CountryFilters";
+import Pagination from "../components/Pagination/Pagination";
 import { REGIONS } from "../constants/filters";
 import {
   Loading,
   ErrorMessage,
 } from "../components/StatusMessage/StatusMessage";
 import styles from "./CountriesPage.module.css";
+
+const PAGE_SIZE = 24;
 
 function normalize(text) {
   return text
@@ -29,6 +32,7 @@ export default function CountriesPage() {
   const search = searchParams.get("q") ?? "";
   const region = searchParams.get("regiao") ?? "";
   const sort = searchParams.get("ordem") ?? "nome";
+  const page = Number(searchParams.get("pagina")) || 1;
 
   function updateParam(key, value) {
     setSearchParams(
@@ -36,10 +40,21 @@ export default function CountriesPage() {
         const next = new URLSearchParams(prev);
         if (value) next.set(key, value);
         else next.delete(key);
+        next.delete("pagina");
         return next;
       },
       { replace: key === "q" },
     );
+  }
+
+  function goToPage(newPage) {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (newPage > 1) next.set("pagina", newPage);
+      else next.delete("pagina");
+      return next;
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   if (isPending) return <Loading text="A carregar países…" />;
@@ -53,6 +68,13 @@ export default function CountriesPage() {
       if (sort === "area") return b.area - a.area;
       return a.name.localeCompare(b.name, "pt");
     });
+
+  const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
+  const currentPage = Math.min(Math.max(page, 1), totalPages);
+  const pageItems = visible.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
 
   return (
     <section>
@@ -70,11 +92,19 @@ export default function CountriesPage() {
       {visible.length === 0 ? (
         <p>Nenhum país corresponde à pesquisa.</p>
       ) : (
-        <div className={styles.grid}>
-          {visible.map((country) => (
-            <CountryCard key={country.code} country={country} />
-          ))}
-        </div>
+        <>
+          <div className={styles.grid}>
+            {pageItems.map((country) => (
+              <CountryCard key={country.code} country={country} />
+            ))}
+          </div>
+
+          <Pagination
+            page={currentPage}
+            totalPages={totalPages}
+            onPageChange={goToPage}
+          />
+        </>
       )}
     </section>
   );
