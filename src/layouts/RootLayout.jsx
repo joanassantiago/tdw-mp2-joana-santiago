@@ -2,6 +2,7 @@ import { NavLink, Outlet } from "react-router";
 import styles from "./RootLayout.module.css";
 import { Suspense } from "react";
 import { Loading } from "../components/StatusMessage/StatusMessage";
+import UserMenu from "../components/UserMenu/UserMenu";
 
 function navClass({ isActive }) {
   return isActive ? `${styles.link} ${styles.active}` : styles.link;
@@ -19,9 +20,13 @@ export default function RootLayout() {
           <NavLink to="/paises" className={navClass}>
             Países
           </NavLink>
+          <NavLink to="/passaporte" className={navClass}>
+            Passaporte
+          </NavLink>
           <NavLink to="/sobre" className={navClass}>
             Sobre
           </NavLink>
+          <UserMenu />
         </nav>
       </header>
 
