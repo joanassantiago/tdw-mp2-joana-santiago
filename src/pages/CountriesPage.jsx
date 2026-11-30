@@ -10,7 +10,7 @@ import {
 } from "../components/StatusMessage/StatusMessage";
 import styles from "./CountriesPage.module.css";
 
-const PAGE_SIZE = 24;
+const PAGE_SIZE = 25;
 
 function normalize(text) {
   return text

@@ -1,9 +1,15 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import styles from "./CountryCard.module.css";
 
 export default function CountryCard({ country }) {
+  const location = useLocation();
+
   return (
-    <Link to={`/paises/${country.code}`} className={styles.card}>
+    <Link
+      to={`/paises/${country.code}`}
+      state={{ fromSearch: location.search }}
+      className={styles.card}
+    >
       <img
         src={country.flag}
         alt={`Bandeira de ${country.name}`}

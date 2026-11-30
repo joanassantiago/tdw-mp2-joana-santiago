@@ -53,3 +53,41 @@ export async function fetchAllCountries() {
 
   return all.filter((raw) => raw.codes?.alpha_3).map(toCountry);
 }
+
+const DETAIL_FIELDS = [
+  "names.common",
+  "names.official",
+  "names.translations.por",
+  "codes.alpha_3",
+  "flag.url_svg",
+  "capitals",
+  "region",
+  "subregion",
+  "population",
+  "area",
+  "currencies",
+  "languages",
+  "borders",
+  "timezones",
+].join(",");
+
+export async function fetchCountry(code) {
+  const data = await apiFetch(
+    `/codes.alpha_3/${code}?response_fields=${DETAIL_FIELDS}`,
+  );
+
+  if (data.objects.length === 0) {
+    throw new Error(`Não existe nenhum país com o código "${code}"`);
+  }
+
+  const raw = data.objects[0];
+  return {
+    ...toCountry(raw),
+    officialName: raw.names.translations?.por?.official ?? raw.names.official,
+    subregion: raw.subregion,
+    currencies: raw.currencies ?? [],
+    languages: (raw.languages ?? []).map((l) => l.native_name ?? l.name),
+    borders: raw.borders ?? [],
+    timezones: raw.timezones ?? [],
+  };
+}
