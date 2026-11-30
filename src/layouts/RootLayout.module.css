@@ -1,0 +1,57 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.link {
+  text-decoration: none;
+  color: #555;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid transparent;
+}
+
+.link:hover {
+  color: #000;
+}
+
+.active {
+  color: #000;
+  font-weight: 600;
+  border-bottom-color: currentColor;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.footer {
+  padding: 1rem 2rem;
+  font-size: 0.875rem;
+  color: #777;
+  text-align: center;
+}
