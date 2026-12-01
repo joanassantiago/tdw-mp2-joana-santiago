@@ -34,7 +34,6 @@ export default function CountryDetailPage() {
         <>
           <Hero
             image={places?.[0]?.image}
-            sideImage={places?.[1]?.image}
             eyebrow={
               <>
                 <img src={country.flag} alt="" className={styles.flag} />
