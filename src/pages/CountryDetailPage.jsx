@@ -3,6 +3,7 @@ import { useCountry } from "../hooks/useCountry";
 import CountryFacts from "../components/CountryFacts/CountryFacts";
 import BorderCountries from "../components/BorderCountries/BorderCountries";
 import PlacesToVisit from "../components/PlacesToVisit/PlacesToVisit";
+import StampButton from "../components/StampButton/StampButton";
 
 import {
   Loading,
@@ -42,6 +43,9 @@ export default function CountryDetailPage() {
             <div>
               <h1 className={styles.name}>{country.name}</h1>
               <p className={styles.official}>{country.officialName}</p>
+              <div className={styles.stamp}>
+                <StampButton code={country.code} />
+              </div>
             </div>
           </header>
 

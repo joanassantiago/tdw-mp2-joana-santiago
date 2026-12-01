@@ -1,0 +1,31 @@
+.button {
+  padding: 0.6rem 1.1rem;
+  border: 2px solid #1d4ed8;
+  border-radius: 999px;
+  background: #1d4ed8;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.stamped {
+  background: #fff;
+  color: #1d4ed8;
+}
+
+.login {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.error {
+  margin: 0.5rem 0 0;
+  color: #b91c1c;
+  font-size: 0.875rem;
+}
