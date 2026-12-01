@@ -87,7 +87,7 @@ export async function fetchPlacesNear({ lat, lng }) {
     titles: best.map((p) => p.title).join("|"),
     prop: "pageimages",
     piprop: "thumbnail",
-    pithumbsize: "400",
+    pithumbsize: "800",
   });
 
   const imageByTitle = Object.fromEntries(

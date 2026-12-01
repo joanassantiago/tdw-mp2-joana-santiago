@@ -13,7 +13,7 @@ export default function RootLayout() {
     <div className={styles.page}>
       <header className={styles.header}>
         <NavLink to="/paises" className={styles.logo}>
-          🌍 Passaporte
+          Travel.ly
         </NavLink>
 
         <nav className={styles.nav}>
@@ -37,7 +37,7 @@ export default function RootLayout() {
       </main>
 
       <footer className={styles.footer}>
-        Dados: REST Countries · Projeto TDW 2026/27
+        Dados: REST Countries · Wikipédia · Projeto TDW 2026/27
       </footer>
     </div>
   );

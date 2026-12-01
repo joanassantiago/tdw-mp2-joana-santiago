@@ -14,7 +14,7 @@ export default function StampButton({ code }) {
   if (!user) {
     return (
       <Link to="/entrar" state={{ from: location }} className={styles.login}>
-        🛂 Entra para carimbar o passaporte
+        Entra para carimbar o passaporte
       </Link>
     );
   }
@@ -34,8 +34,8 @@ export default function StampButton({ code }) {
         {busy
           ? "Aguarda…"
           : stamped
-            ? "✓ Já visitei · remover carimbo"
-            : "🛂 Carimbar passaporte"}
+            ? "Já visitei · remover carimbo"
+            : "Carimbar passaporte"}
       </button>
       {toggle.isError && (
         <p className={styles.error}>

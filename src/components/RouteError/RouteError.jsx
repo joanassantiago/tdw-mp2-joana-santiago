@@ -7,7 +7,7 @@ export default function RouteError() {
 
   return (
     <div className={styles.box}>
-      <h1>Ups, esta página rebentou 💥</h1>
+      <h1>Ups, esta página rebentou</h1>
       <p className={styles.message}>
         {error?.message ?? "Ocorreu um erro inesperado."}
       </p>

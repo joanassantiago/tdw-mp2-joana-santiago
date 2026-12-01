@@ -1,10 +1,11 @@
 import { Link, useLocation, useParams } from "react-router";
 import { useCountry } from "../hooks/useCountry";
+import { usePlaces } from "../hooks/usePlaces";
+import Hero from "../components/Hero/Hero";
 import CountryFacts from "../components/CountryFacts/CountryFacts";
 import BorderCountries from "../components/BorderCountries/BorderCountries";
 import PlacesToVisit from "../components/PlacesToVisit/PlacesToVisit";
 import StampButton from "../components/StampButton/StampButton";
-
 import {
   Loading,
   ErrorMessage,
@@ -20,34 +21,35 @@ export default function CountryDetailPage() {
     isError,
     error,
   } = useCountry(code.toUpperCase());
+  const { data: places } = usePlaces(country?.capitalCoords);
 
   const backTo = `/paises${location.state?.fromSearch ?? ""}`;
 
   return (
     <article>
-      <Link to={backTo} className={styles.back}>
-        ← Voltar à lista
-      </Link>
-
       {isPending && <Loading text="A carregar país…" />}
       {isError && <ErrorMessage error={error} />}
 
       {country && (
         <>
-          <header className={styles.header}>
-            <img
-              src={country.flag}
-              alt={`Bandeira de ${country.name}`}
-              className={styles.flag}
-            />
-            <div>
-              <h1 className={styles.name}>{country.name}</h1>
-              <p className={styles.official}>{country.officialName}</p>
-              <div className={styles.stamp}>
-                <StampButton code={country.code} />
-              </div>
-            </div>
-          </header>
+          <Hero
+            image={places?.[0]?.image}
+            sideImage={places?.[1]?.image}
+            eyebrow={
+              <>
+                <img src={country.flag} alt="" className={styles.flag} />
+                {country.capital}
+              </>
+            }
+            title={country.name}
+          >
+            <p className={styles.official}>{country.officialName}</p>
+            <StampButton code={country.code} />
+          </Hero>
+
+          <Link to={backTo} className={styles.back}>
+            ← Voltar à lista
+          </Link>
 
           <CountryFacts country={country} />
 

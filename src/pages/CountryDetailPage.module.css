@@ -1,46 +1,35 @@
 .back {
   display: inline-block;
   margin-bottom: 1.5rem;
-  color: #555;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-decoration: none;
 }
 
 .back:hover {
-  color: #000;
-}
-
-.header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+  color: var(--text);
 }
 
 .flag {
-  width: 240px;
-  max-width: 100%;
+  width: 2.25rem;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid #e5e5e5;
-}
-
-.name {
-  margin: 0;
-  font-size: 2.25rem;
+  margin-right: 0.75rem;
+  border-radius: 4px;
+  vertical-align: middle;
 }
 
 .official {
-  margin: 0.25rem 0 0;
-  color: #777;
+  max-width: 46ch;
+  margin: 0 0 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
 }
 
 .subtitle {
-  margin-top: 2rem;
-  font-size: 1.25rem;
-}
-
-.stamp {
-  margin-top: 1rem;
+  margin: 3.5rem 0 1.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  line-height: 1.15;
 }

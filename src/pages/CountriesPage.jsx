@@ -3,6 +3,7 @@ import { useCountries } from "../hooks/useCountries";
 import CountryCard from "../components/CountryCard/CountryCard";
 import CountryFilters from "../components/CountryFilters/CountryFilters";
 import Pagination from "../components/Pagination/Pagination";
+import Hero from "../components/Hero/Hero";
 import { REGIONS } from "../constants/filters";
 import {
   Loading,
@@ -11,6 +12,8 @@ import {
 import styles from "./CountriesPage.module.css";
 
 const PAGE_SIZE = 25;
+const HERO_IMAGE =
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Moraine_Lake_17092005.jpg/1920px-Moraine_Lake_17092005.jpg";
 
 function normalize(text) {
   return text
@@ -57,10 +60,7 @@ export default function CountriesPage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  if (isPending) return <Loading text="A carregar países…" />;
-  if (isError) return <ErrorMessage error={error} onRetry={refetch} />;
-
-  const visible = countries
+  const visible = (countries ?? [])
     .filter((c) => !region || c.region === REGIONS[region]?.api)
     .filter((c) => normalize(c.name).includes(normalize(search)))
     .sort((a, b) => {
@@ -77,8 +77,14 @@ export default function CountriesPage() {
   );
 
   return (
-    <section>
-      <h1>Países</h1>
+    <>
+      <Hero image={HERO_IMAGE} eyebrow="Explora o mundo" title="Travel.ly">
+        <p className={styles.intro}>
+          {countries?.length ?? "Mais de 250"} países e territórios para
+          descobrir. Vê as bandeiras, os vizinhos e os sítios mais conhecidos de
+          cada capital, e carimba no teu passaporte os que já visitaste.
+        </p>
+      </Hero>
 
       <CountryFilters
         search={search}
@@ -87,25 +93,32 @@ export default function CountriesPage() {
         onChange={updateParam}
       />
 
-      <p className={styles.count}>{visible.length} países</p>
+      {isPending && <Loading text="A carregar países…" />}
+      {isError && <ErrorMessage error={error} onRetry={refetch} />}
 
-      {visible.length === 0 ? (
-        <p>Nenhum país corresponde à pesquisa.</p>
-      ) : (
+      {countries && (
         <>
-          <div className={styles.grid}>
-            {pageItems.map((country) => (
-              <CountryCard key={country.code} country={country} />
-            ))}
-          </div>
+          <p className={styles.count}>{visible.length} países</p>
 
-          <Pagination
-            page={currentPage}
-            totalPages={totalPages}
-            onPageChange={goToPage}
-          />
+          {visible.length === 0 ? (
+            <p>Nenhum país corresponde à pesquisa.</p>
+          ) : (
+            <>
+              <div className={styles.grid}>
+                {pageItems.map((country) => (
+                  <CountryCard key={country.code} country={country} />
+                ))}
+              </div>
+
+              <Pagination
+                page={currentPage}
+                totalPages={totalPages}
+                onPageChange={goToPage}
+              />
+            </>
+          )}
         </>
       )}
-    </section>
+    </>
   );
 }

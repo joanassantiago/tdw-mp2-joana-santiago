@@ -1,11 +1,11 @@
 .box {
-  padding: 2rem;
-  border: 1px solid #f3c2c2;
-  border-radius: 8px;
-  background: #fff6f6;
+  padding: 2.5rem;
+  border: 1px solid rgba(255, 143, 143, 0.4);
+  border-radius: var(--radius);
+  background: rgba(255, 143, 143, 0.06);
   text-align: center;
 }
 
 .message {
-  color: #b00020;
+  color: var(--danger);
 }

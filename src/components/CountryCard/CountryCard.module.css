@@ -1,39 +1,45 @@
 .card {
   display: flex;
   flex-direction: column;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
-  overflow: hidden;
+  padding: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
   text-decoration: none;
   color: inherit;
   transition:
-    transform 0.15s,
-    box-shadow 0.15s;
+    transform 0.2s,
+    background 0.2s,
+    border-color 0.2s;
 }
 
 .card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-4px);
+  background: var(--surface-hover);
+  border-color: var(--accent);
 }
 
 .flag {
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  background: #f3f3f3;
+  border-radius: 14px;
+  background: #1a1a1d;
 }
 
 .body {
-  padding: 0.75rem 1rem 1rem;
+  padding: 0.9rem 0.6rem 0.5rem;
 }
 
 .name {
-  margin: 0 0 0.5rem;
-  font-size: 1.1rem;
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .info {
-  margin: 0.15rem 0;
-  font-size: 0.875rem;
-  color: #555;
+  margin: 0.1rem 0;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
