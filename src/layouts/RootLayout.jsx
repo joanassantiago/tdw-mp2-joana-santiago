@@ -37,7 +37,7 @@ export default function RootLayout() {
       </main>
 
       <footer className={styles.footer}>
-        Dados: REST Countries · Wikipédia · Projeto TDW 2026/27
+        Joana Santiago - 119705 · Projeto TDW 2026/27
       </footer>
     </div>
   );

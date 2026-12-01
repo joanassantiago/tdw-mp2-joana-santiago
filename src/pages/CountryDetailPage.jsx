@@ -12,6 +12,7 @@ import {
 } from "../components/StatusMessage/StatusMessage";
 import styles from "./CountryDetailPage.module.css";
 import CountrySummary from "../components/CountrySummary/CountrySummary";
+import { useCapitalPhoto } from "../hooks/useCapitalPhoto";
 
 export default function CountryDetailPage() {
   const { code } = useParams();
@@ -24,6 +25,12 @@ export default function CountryDetailPage() {
   } = useCountry(code.toUpperCase());
   const { data: places } = usePlaces(country?.capitalCoords);
 
+  const capitalPhoto = useCapitalPhoto(country);
+
+  const heroImage = capitalPhoto.isLoading
+    ? undefined
+    : (capitalPhoto.data ?? places?.[0]?.image);
+
   const backTo = `/paises${location.state?.fromSearch ?? ""}`;
 
   return (
@@ -34,7 +41,7 @@ export default function CountryDetailPage() {
       {country && (
         <>
           <Hero
-            image={places?.[0]?.image}
+            image={heroImage}
             eyebrow={
               <>
                 <img src={country.flag} alt="" className={styles.flag} />

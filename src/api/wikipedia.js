@@ -1,4 +1,5 @@
 const API_URL = "https://pt.wikipedia.org/w/api.php";
+const EN_API_URL = "https://en.wikipedia.org/w/api.php";
 const MAX_PLACES = 8;
 
 const TOURIST_WORDS = [
@@ -46,7 +47,7 @@ function isTouristPlace(page) {
   return TOURIST_WORDS.some((word) => text.includes(word));
 }
 
-async function wikiFetch(params) {
+async function wikiFetch(params, apiUrl = API_URL) {
   const query = new URLSearchParams({
     action: "query",
     format: "json",
@@ -55,7 +56,7 @@ async function wikiFetch(params) {
     ...params,
   });
 
-  const response = await fetch(`${API_URL}?${query}`);
+  const response = await fetch(`${apiUrl}?${query}`);
   if (!response.ok) {
     throw new Error(`Erro ${response.status} ao contactar a Wikipédia`);
   }
@@ -131,4 +132,29 @@ async function fetchSummary(title) {
 
 export async function fetchCountrySummary({ name, officialName }) {
   return (await fetchSummary(name)) ?? (await fetchSummary(officialName));
+}
+
+async function fetchPageImage(title) {
+  const [page] = await wikiFetch(
+    {
+      prop: "pageimages|pageprops",
+      piprop: "thumbnail|name",
+      pithumbsize: "1600",
+      ppprop: "disambiguation",
+      redirects: "1",
+      titles: title,
+    },
+    EN_API_URL,
+  );
+
+  if (!page || page.missing || page.pageprops || !page.thumbnail) return null;
+  if (page.pageimage.endsWith(".svg")) return null;
+  return page.thumbnail.source;
+}
+
+export async function fetchCapitalPhoto({ capital, englishName }) {
+  return (
+    (await fetchPageImage(capital)) ??
+    (await fetchPageImage(`${capital}, ${englishName}`))
+  );
 }

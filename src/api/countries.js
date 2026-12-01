@@ -84,6 +84,7 @@ export async function fetchCountry(code) {
   return {
     ...toCountry(raw),
     officialName: raw.names.translations?.por?.official ?? raw.names.official,
+    englishName: raw.names.common,
     subregion: raw.subregion,
     currencies: raw.currencies ?? [],
     languages: (raw.languages ?? []).map((l) => l.native_name ?? l.name),

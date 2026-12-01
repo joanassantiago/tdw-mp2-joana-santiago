@@ -96,13 +96,15 @@ export default function AboutPage() {
 
       <p className={styles.credits}>
         Projeto da unidade curricular de Tecnologias e Desenvolvimento Web,
-        2026/27. Fotografia da página inicial: Moraine Lake, de Gorgo (domínio
-        público, Wikimedia Commons).
+        2026/27 - Joana Santiago, 119705 <br />
+        Fotografia da página inicial: Moraine Lake, de Gorgo (domínio público,
+        Wikimedia Commons).
       </p>
-
-      <Link to="/paises" className={styles.cta}>
-        Começar a explorar →
-      </Link>
+      <div className={styles.botao}>
+        <Link to="/paises" className={styles.cta}>
+          Começar a explorar →
+        </Link>
+      </div>
     </section>
   );
 }
