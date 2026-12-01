@@ -105,3 +105,30 @@ export async function fetchPlacesNear({ lat, lng }) {
       url: `https://pt.wikipedia.org/wiki/${encodeURIComponent(p.title)}`,
     }));
 }
+
+async function fetchSummary(title) {
+  const [page] = await wikiFetch({
+    prop: "extracts|pageprops|info",
+    exintro: "1",
+    explaintext: "1",
+    exsentences: "2",
+    ppprop: "disambiguation",
+    inprop: "url",
+    redirects: "1",
+    titles: title,
+  });
+
+  if (!page || page.missing || page.pageprops || !page.extract) return null;
+
+  const text = page.extract
+    .replace(/\s*\([^()]*\)/g, "")
+    .replace(/\s*\([^()]*\)/g, "")
+    .replace(/\s+([,.])/g, "$1")
+    .trim();
+
+  return { text, url: page.fullurl };
+}
+
+export async function fetchCountrySummary({ name, officialName }) {
+  return (await fetchSummary(name)) ?? (await fetchSummary(officialName));
+}

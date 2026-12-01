@@ -11,6 +11,7 @@ import {
   ErrorMessage,
 } from "../components/StatusMessage/StatusMessage";
 import styles from "./CountryDetailPage.module.css";
+import CountrySummary from "../components/CountrySummary/CountrySummary";
 
 export default function CountryDetailPage() {
   const { code } = useParams();
@@ -49,6 +50,8 @@ export default function CountryDetailPage() {
           <Link to={backTo} className={styles.back}>
             ← Voltar à lista
           </Link>
+
+          <CountrySummary country={country} />
 
           <CountryFacts country={country} />
 

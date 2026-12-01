@@ -1,0 +1,28 @@
+.summary {
+  max-width: 70ch;
+  margin-bottom: 2.5rem;
+}
+
+.text {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.more {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.more:hover {
+  text-decoration: underline;
+}
+
+.loading {
+  margin: 0 0 2.5rem;
+  color: var(--muted);
+}
