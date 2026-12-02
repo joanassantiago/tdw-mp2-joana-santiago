@@ -19,6 +19,17 @@ export default function StampButton({ code }) {
     );
   }
 
+  if (stamps.isError) {
+    return (
+      <p className={styles.error}>
+        Não foi possível carregar os teus carimbos.{" "}
+        <button onClick={() => stamps.refetch()} className={styles.retry}>
+          Tentar outra vez
+        </button>
+      </p>
+    );
+  }
+
   const stamped = stamps.data?.some((s) => s.country_code === code) ?? false;
   const busy = stamps.isPending || toggle.isPending;
 

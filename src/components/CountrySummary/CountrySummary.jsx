@@ -1,10 +1,18 @@
 import { useCountrySummary } from "../../hooks/useCountrySummary";
 import styles from "./CountrySummary.module.css";
+import { ErrorMessage } from "../StatusMessage/StatusMessage";
 
 export default function CountrySummary({ country }) {
-  const { data: summary, isPending } = useCountrySummary(country);
+  const {
+    data: summary,
+    isPending,
+    isError,
+    error,
+    refetch,
+  } = useCountrySummary(country);
 
   if (isPending) return <p className={styles.loading}>A carregar descrição…</p>;
+  if (isError) return <ErrorMessage error={error} onRetry={refetch} />;
   if (!summary) return null;
 
   return (
