@@ -1,5 +1,6 @@
 import { usePlaces } from "../../hooks/usePlaces";
 import { Loading, ErrorMessage } from "../StatusMessage/StatusMessage";
+import Card from "../Card/Card";
 import styles from "./PlacesToVisit.module.css";
 
 export default function PlacesToVisit({ coords }) {
@@ -21,25 +22,26 @@ export default function PlacesToVisit({ coords }) {
     <ul className={styles.grid}>
       {places.map((place) => (
         <li key={place.id}>
-          <a
+          <Card
+            as="a"
             href={place.url}
             target="_blank"
             rel="noreferrer"
             className={styles.card}
           >
-            <img
+            <Card.Img
               src={place.image}
               alt={place.title}
               className={styles.image}
               loading="lazy"
             />
-            <div className={styles.body}>
-              <h3 className={styles.title}>{place.title}</h3>
-              {place.description && (
-                <p className={styles.description}>{place.description}</p>
-              )}
-            </div>
-          </a>
+            <Card.Title className={styles.title}>{place.title}</Card.Title>
+            {place.description && (
+              <Card.Footer className={styles.description}>
+                {place.description}
+              </Card.Footer>
+            )}
+          </Card>
         </li>
       ))}
     </ul>

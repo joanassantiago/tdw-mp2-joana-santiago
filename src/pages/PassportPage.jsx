@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { useAuth } from "../auth/useAuth";
+import { useSession } from "../hooks/useSession";
 import { useCountries } from "../hooks/useCountries";
 import { useStamps } from "../hooks/useStamps";
 import StampCard from "../components/StampCard/StampCard";
@@ -10,7 +10,7 @@ import {
 import styles from "./PassportPage.module.css";
 
 export default function PassportPage() {
-  const { user } = useAuth();
+  const { data: user } = useSession();
   const stamps = useStamps();
   const countries = useCountries();
 

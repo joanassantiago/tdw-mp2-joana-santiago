@@ -5,36 +5,37 @@ import {
   useNavigate,
   useSearchParams,
 } from "react-router";
-import { useMutation } from "@tanstack/react-query";
-import { signIn, signUp } from "../api/auth";
-import { useAuth } from "../auth/useAuth";
+import { useLogin, useSession, useSignUp } from "../hooks/useSession";
 import styles from "./LoginPage.module.css";
 
 export default function LoginPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { user } = useAuth();
+  const { data: user } = useSession();
 
   const isSignUp = searchParams.get("modo") === "registo";
   const redirectTo = location.state?.from?.pathname ?? "/passaporte";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const auth = useMutation({
-    mutationFn: isSignUp ? signUp : signIn,
-    onSuccess: () => navigate(redirectTo, { replace: true }),
-  });
+  const login = useLogin();
+  const signUp = useSignUp();
+  const auth = isSignUp ? signUp : login;
 
   if (user) return <Navigate to={redirectTo} replace />;
 
   function handleSubmit(event) {
     event.preventDefault();
-    auth.mutate({ email, password });
+    auth.mutate(
+      { email, password },
+      { onSuccess: () => navigate(redirectTo, { replace: true }) },
+    );
   }
 
   function toggleMode() {
-    auth.reset();
+    login.reset();
+    signUp.reset();
     setSearchParams(isSignUp ? {} : { modo: "registo" }, {
       replace: true,
       state: location.state,

@@ -15,6 +15,19 @@ export async function signUp({ email, password }) {
   return data;
 }
 
+export async function fetchSession() {
+  const { data, error } = await supabase.auth.getSession();
+  if (error) throw new Error(error.message);
+  return data.session?.user ?? null;
+}
+
+export function onSessionChange(callback) {
+  const { data } = supabase.auth.onAuthStateChange((_event, session) =>
+    callback(session?.user ?? null),
+  );
+  return () => data.subscription.unsubscribe();
+}
+
 export async function signOut() {
   const { error } = await supabase.auth.signOut();
   if (error) throw new Error(error.message);

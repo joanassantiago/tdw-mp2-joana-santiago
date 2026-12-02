@@ -1,18 +1,18 @@
 import { NavLink, useNavigate } from "react-router";
-import { useMutation } from "@tanstack/react-query";
-import { useAuth } from "../../auth/useAuth";
-import { signOut } from "../../api/auth";
+import { useLogout, useSession } from "../../hooks/useSession";
 import styles from "./UserMenu.module.css";
 
 export default function UserMenu() {
-  const { status, user } = useAuth();
+  const { data: user, isPending } = useSession();
+  const logout = useLogout();
   const navigate = useNavigate();
-  const logout = useMutation({
-    mutationFn: signOut,
-    onMutate: () => navigate("/paises"),
-  });
 
-  if (status === "loading") return null;
+  function handleLogout() {
+    navigate("/paises");
+    logout.mutate();
+  }
+
+  if (isPending) return null;
 
   if (!user) {
     return (
@@ -26,7 +26,7 @@ export default function UserMenu() {
     <div className={styles.menu}>
       <span className={styles.email}>{user.email}</span>
       <button
-        onClick={() => logout.mutate()}
+        onClick={handleLogout}
         disabled={logout.isPending}
         className={styles.button}
       >

@@ -1,15 +1,15 @@
 import { Link, useLocation } from "react-router";
-import { useAuth } from "../../auth/useAuth";
+import { useSession } from "../../hooks/useSession";
 import { useStamps, useToggleStamp } from "../../hooks/useStamps";
 import styles from "./StampButton.module.css";
 
 export default function StampButton({ code }) {
-  const { status, user } = useAuth();
+  const { data: user, isPending } = useSession();
   const location = useLocation();
   const stamps = useStamps();
   const toggle = useToggleStamp();
 
-  if (status === "loading") return null;
+  if (isPending) return null;
 
   if (!user) {
     return (

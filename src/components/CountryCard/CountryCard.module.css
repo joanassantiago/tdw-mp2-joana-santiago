@@ -1,12 +1,8 @@
 .card {
-  display: flex;
-  flex-direction: column;
   padding: 0.6rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
-  text-decoration: none;
-  color: inherit;
   transition:
     transform 0.2s,
     background 0.2s,
@@ -20,22 +16,20 @@
 }
 
 .flag {
-  width: 100%;
   aspect-ratio: 3 / 2;
-  object-fit: cover;
   border-radius: 14px;
   background: #1a1a1d;
 }
 
-.body {
-  padding: 0.9rem 0.6rem 0.5rem;
-}
-
 .name {
-  margin: 0 0 0.4rem;
+  padding: 0.9rem 0.6rem 0.4rem;
   font-size: 1rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.footer {
+  padding: 0 0.6rem 0.5rem;
 }
 
 .info {
