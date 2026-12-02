@@ -5,6 +5,7 @@ import CountryFilters from "../components/CountryFilters/CountryFilters";
 import Pagination from "../components/Pagination/Pagination";
 import Hero from "../components/Hero/Hero";
 import { REGIONS } from "../constants/filters";
+import { normalize } from "../utils/text";
 import {
   Loading,
   ErrorMessage,
@@ -14,13 +15,6 @@ import styles from "./CountriesPage.module.css";
 const PAGE_SIZE = 25;
 const HERO_IMAGE =
   "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Moraine_Lake_17092005.jpg/1920px-Moraine_Lake_17092005.jpg";
-
-function normalize(text) {
-  return text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-}
 
 export default function CountriesPage() {
   const [searchParams, setSearchParams] = useSearchParams();

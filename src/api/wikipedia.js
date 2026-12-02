@@ -1,3 +1,5 @@
+import { cleanSummary } from "../utils/text";
+
 const API_URL = "https://pt.wikipedia.org/w/api.php";
 const EN_API_URL = "https://en.wikipedia.org/w/api.php";
 const MAX_PLACES = 8;
@@ -42,7 +44,7 @@ const TOURIST_WORDS = [
   "farol",
 ];
 
-function isTouristPlace(page) {
+export function isTouristPlace(page) {
   const text = `${page.title} ${page.description ?? ""}`.toLowerCase();
   return TOURIST_WORDS.some((word) => text.includes(word));
 }
@@ -121,13 +123,7 @@ async function fetchSummary(title) {
 
   if (!page || page.missing || page.pageprops || !page.extract) return null;
 
-  const text = page.extract
-    .replace(/\s*\([^()]*\)/g, "")
-    .replace(/\s*\([^()]*\)/g, "")
-    .replace(/\s+([,.])/g, "$1")
-    .trim();
-
-  return { text, url: page.fullurl };
+  return { text: cleanSummary(page.extract), url: page.fullurl };
 }
 
 export async function fetchCountrySummary({ name, officialName }) {
