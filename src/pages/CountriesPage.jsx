@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useSearchParams } from "react-router";
 import { useCountries } from "../hooks/useCountries";
 import CountryCard from "../components/CountryCard/CountryCard";
@@ -29,7 +30,8 @@ export default function CountriesPage() {
   const search = searchParams.get("q") ?? "";
   const region = searchParams.get("regiao") ?? "";
   const sort = searchParams.get("ordem") ?? "nome";
-  const page = Number(searchParams.get("pagina")) || 1;
+  const pageParam = searchParams.get("pagina");
+  const page = Number(pageParam) || 1;
 
   function updateParam(key, value) {
     setSearchParams(
@@ -69,6 +71,20 @@ export default function CountriesPage() {
     (currentPage - 1) * PAGE_SIZE,
     currentPage * PAGE_SIZE,
   );
+
+  useEffect(() => {
+    if (!countries || pageParam === null) return;
+    if (currentPage > 1 && pageParam === String(currentPage)) return;
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (currentPage > 1) next.set("pagina", currentPage);
+        else next.delete("pagina");
+        return next;
+      },
+      { replace: true },
+    );
+  }, [countries, pageParam, currentPage, setSearchParams]);
 
   return (
     <>
