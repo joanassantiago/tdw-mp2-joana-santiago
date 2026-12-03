@@ -55,10 +55,9 @@ React, Vite, React Router, TanStack Query, CSS Modules, Supabase, Vitest, Pretti
 ```
 src/
 ├── api/          chamadas às APIs (REST Countries, Wikipédia, Supabase)
-├── auth/         contexto e estado da sessão (Context + useReducer)
 ├── components/   componentes reutilizáveis, cada um com o seu CSS Module
 ├── constants/    regiões e opções de ordenação
-├── hooks/        um hook do TanStack Query por pedido
+├── hooks/        hooks do TanStack Query, incluindo a sessão e os carimbos
 ├── layouts/      layout com o cabeçalho e o rodapé
 ├── lib/          cliente do Supabase
 ├── pages/        páginas da aplicação
