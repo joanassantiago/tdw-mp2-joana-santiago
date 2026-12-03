@@ -108,7 +108,9 @@ export default function CountriesPage() {
 
       {countries && (
         <>
-          <p className={styles.count}>{visible.length} países</p>
+          <p className={styles.count}>
+            {visible.length} {visible.length === 1 ? "país" : "países"}
+          </p>
 
           {visible.length === 0 ? (
             <p>Nenhum país corresponde à pesquisa.</p>
